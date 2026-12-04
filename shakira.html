@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shakira - Perfil da Artista</title>
+  <!-- Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      /* Fundo com o degradê idêntico à imagem de referência e fallback para a imagem fundolog.jpg */
+      background: linear-gradient(180deg, #240046 0%, #3c096c 18%, #7b2cbf 42%, #c72c84 68%, #e85d75 88%, #f08080 100%) no-repeat fixed;
+      background-image: url('fundolog.jpg'), linear-gradient(180deg, #240046 0%, #7b2cbf 45%, #c72c84 75%, #f08080 100%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Botão Voltar Estilo Spotify */
+    .btn-voltar {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 100;
+      background-color: rgba(18, 18, 20, 0.75);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-voltar:hover {
+      background-color: rgba(0, 0, 0, 0.95);
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Header Imersivo do Artista */
+    .artist-hero {
+      position: relative;
+      height: 420px;
+      background: linear-gradient(180deg, rgba(20, 5, 35, 0.3) 0%, rgba(20, 5, 35, 0.85) 100%),
+                  url("imagens/Shakira1.jpg");
+      background-size: cover;
+      background-position: center 25%;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .artist-hero-content {
+      max-width: 900px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #4da6ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .artist-name {
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .listeners-count {
+      font-size: 1.1rem;
+      color: #f1f1f1;
+      font-weight: 500;
+    }
+
+    /* Container Central */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+
+    /* Barra de Ações (Play, Seguir) */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+
+    .btn-spotify-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #1ed760;
+      border: none;
+      color: #000;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-spotify-play:hover {
+      transform: scale(1.08);
+      background-color: #1fdf64;
+    }
+
+    .btn-follow {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .btn-follow:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+
+    /* Estilo Glassmorphism para os Cards */
+    .glass-card {
+      background: rgba(20, 5, 35, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 12px;
+    }
+
+    .section-title i {
+      color: #f72585;
+    }
+
+    /* Seção Especial do Álbum Clicado */
+    .album-featured-flex {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .album-cover-featured {
+      width: 200px;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .album-featured-info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .album-featured-info .tag {
+      display: inline-block;
+      background-color: #f72585;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .album-featured-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .album-featured-info p {
+      color: #e2d9eb;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    /* Curiosidades em Grid */
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .curiosidade-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .curiosidade-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .curiosidade-item strong {
+      display: block;
+      color: #ffd166;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .curiosidade-item p {
+      color: #e0d5ec;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Discografia Completa (Grid de Álbuns) */
+    .discografia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .disco-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .disco-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .disco-item .disco-icon {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b2cbf, #f72585);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden; /* <-- ADICIONE ESTA LINHA AQUI */
+}
+
+/* ADICIONE ESTE BLOCO LOGO ABAIXO DA CHAVE } */
+.disco-item .disco-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    .disco-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .disco-item span {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffd166;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .artist-name {
+        font-size: 3rem;
+      }
+      .artist-hero {
+        padding: 30px 20px;
+        height: 340px;
+      }
+      .album-featured-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .album-cover-featured {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botão de Voltar para a Página Principal -->
+  <a href="index.html" class="btn-voltar">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+
+  <!-- Header Imersivo da Artista -->
+  <header class="artist-hero">
+    <div class="artist-hero-content">
+      <span class="verified-badge"><i class="fas fa-certificate"></i> Artista Verificada</span>
+      <h1 class="artist-name">Shakira</h1>
+      <p class="listeners-count"><i class="fas fa-users"></i> 64.890.312 ouvintes mensais</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Ações estilo Spotify -->
+    <div class="action-bar">
+      <button class="btn-spotify-play" title="Tocar Músicas"><i class="fas fa-play"></i></button>
+      <button class="btn-follow">Seguir</button>
+    </div>
+
+    <!-- 1. Álbum Selecionado / Colaboração com Burna Boy -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-compact-disc"></i> Álbum Selecionado: Parceria com Burna Boy
+      </div>
+      <div class="album-featured-flex">
+        <!-- Substitua a imagem abaixo pela sua capa oficial salva na pasta de imagens se desejar -->
+        <img src="imagens/capashakiralamujeresyanolloran2024.avif" 
+             alt="Capa Shakira e Burna Boy" 
+             class="album-cover-featured">
+        <div class="album-featured-info">
+          <span class="tag">Destaque Global</span>
+          <h3>Las Mujeres Ya No Lloran (Edição Especial) / Colaborações</h3>
+          <p>
+            Ao explorar este álbum com a capa marcante de <strong>Shakira e Burna Boy</strong>, o ouvinte entra em uma fusão eletrizante do pop latino com o afrobeats global. A faixa une a presença percussiva e vibrante do gigante nigeriano com os vocais inconfundíveis e a versatilidade rítmica de Shakira, simbolizando a maturidade e a força feminina na cena musical contemporânea.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Informações Importantes e Biografia -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-star"></i> Sobre a Artista
+      </div>
+      <p style="line-height: 1.8; color: #f0e6f7; font-size: 1rem; margin-bottom: 20px;">
+        Nascida em Barranquilla, na Colômbia, <strong>Shakira Isabel Mebarak Ripoll</strong> é considerada a maior artista feminina latina de todos os tempos. Cantora, compositora, dançarina, produtora e filantropa, ela conquistou o planeta fundindo influências de rock, pop, música árabe e ritmos caribenhos, tornando-se um fenômeno global que transcende idiomas e fronteiras.
+      </p>
+
+      <!-- Curiosidades -->
+      <h4 style="color: #ffd166; font-size: 1.2rem; margin-top: 15px; margin-bottom: 8px;">
+        <i class="fas fa-lightbulb"></i> Curiosidades que você precisa saber:
+      </h4>
+      <div class="curiosidades-grid">
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-brain"></i> QI de 140</strong>
+          <p>Com um QI genial comprovado, fala com fluência espanhol, inglês, português, e se comunica bem em francês, italiano e catalão.</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-hands-helping"></i> Fundação Pies Descalzos</strong>
+          <p>Aos 18 anos criou sua própria fundação beneficente, que já construiu diversas escolas modelo na Colômbia atendendo milhares de crianças.</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-trophy"></i> Hino dos Mundiais</strong>
+          <p>É a única artista a cantar em 3 Copas do Mundo consecutivas: Alemanha 2006 (Hips Don't Lie), África do Sul 2010 (Waka Waka) e Brasil 2014 (La La La).</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-record-vinyl"></i> Bilhões de Streams</strong>
+          <p>Vencedora de 3 Grammy Awards, 15 Latin Grammys e dona de recordes mundiais no Guinness Book por reproduções nas plataformas digitais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Discografia Completa Cronológica -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-list-ol"></i> Discografia de Estúdio (Top 4 dos Álbuns mais escutados)
+      </div>
+      <p style="color: #e5d8f3; margin-bottom: 24px; font-size: 0.95rem;">
+        Os mais escutados ao longo de sua carreira:
+      </p>
+
+     <div class="discografia-grid">
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/capashakiralamujeresyanolloran2024.avif" alt="Capa La Mujeres ya no Lloran">
+          </div>
+          <h4>La Mujeres ya no Lloran</h4>
+          <span>2024</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/capashakiraeldorado.avif" alt="Capa El Dorado">
+          </div>
+          <h4>El Dorado</h4>
+          <span>2017</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/capashakiradondeestanlosladrones.avif" alt="Donde estan Los Ladrones">
+          </div>
+          <h4>Donde estan Los Ladrones</h4>
+          <span>1998</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/capashakirapiesdescalzos.avif" alt="Pies Descalzos">
+          </div>
+          <h4>Pies Descalzos</h4>
+          <span>1995</span>
+        </div>
+      </div>
+     
+ 

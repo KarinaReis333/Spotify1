@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+ 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Spotify</title>
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  
+  <style>
+    body {
+      background-image: url(imagens/fundolog.jpg);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 20px 10px;
+    }
+ 
+    .login-container {
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(15px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      padding: 20px;
+    }
+ 
+    .logo-spotify {
+      width: 130px;
+      margin-bottom: 24px;
+    }
+ 
+    .title-main {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 28px;
+    }
+ 
+    /* Inputs com ícones internos */
+    .input-group-custom {
+      position: relative;
+      margin-bottom: 16px;
+    }
+ 
+    .input-group-custom input {
+      background-color: #2a2a2a;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #ffffff;
+      padding: 14px 45px 14px 16px;
+      width: 100%;
+      font-size: 14px;
+    }
+ 
+    .input-group-custom input::placeholder {
+      color: #a7a7a7;
+    }
+ 
+    .input-group-custom input:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+ 
+    .input-group-custom .input-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a7a7a7;
+      font-size: 18px;
+      cursor: pointer;
+    }
+ 
+    /* Switch do Lembrar de mim */
+    .remember-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+ 
+    .form-switch .form-check-input {
+      width: 42px;
+      height: 24px;
+      background-color: #535353;
+      border: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+      cursor: pointer;
+    }
+ 
+    .form-switch .form-check-input:checked {
+      background-color: #1fdf64;
+      border-color: #1fdf64;
+    }
+ 
+    /* Botão Entrar Branco */
+    .btn-entrar {
+      background-color: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      transition: transform 0.2s;
+    }
+ 
+    .btn-entrar:hover {
+      transform: scale(1.03);
+      background-color: #f0f0f0;
+    }
+ 
+    /* Separador OU */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #a7a7a7;
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+ 
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #292929;
+    }
+ 
+    .divider span {
+      padding: 0 15px;
+    }
+ 
+    /* Botão Facebook */
+    .btn-facebook {
+      background-color: #3b5998;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      border-radius: 50px;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-decoration: none;
+    }
+ 
+    .btn-facebook:hover {
+      color: #ffffff;
+      opacity: 0.9;
+    }
+ 
+    /* Rodapé do formulário */
+    .signup-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #a7a7a7;
+      margin-bottom: 30px;
+    }
+ 
+    .signup-text a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+ 
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+ 
+    .footer-links a {
+      color: #a7a7a7;
+      text-decoration: none;
+    }
+ 
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <div class="login-container">
+    <!-- Logo Spotify com texto -->
+    <a href="index.html">
+      <img src="imagens/spotify.svg" alt="Spotify" class="logo-spotify">
+    </a>
+ 
+    <h1 class="title-main">"Dê o play na sua melhor versão.".</h1>
+ 
+    <form>
+      <!-- USUÁRIO -->
+      <div class="input-group-custom">
+        <label for="usuario" style="display: block; text-align: left;">
+      Usuário
+                </label>
+        <input type="text" id="usuario" placeholder="Digite seu e-mail ou nome de usuário" required>
+        <i class="bi bi-envelope input-icon"></i>
+      </div>
+ 
+      <!-- Input Senha -->
+      <div class="input-group-custom">
+        <label for="senha" style="display: block; text-align: left;">
+      Senha
+                </label>
+        <input type="password" placeholder="Digite sua senha" id="campoSenha" required>
+        <i class="bi bi-eye-slash input-icon" id="toggleSenha"></i>
+      </div>
+
+       
+      <!-- Toggle Lembrar de mim -->
+      <div class="remember-row">
+        <span>Lembrar de mim</span>
+        <div class="form-check form-switch p-0 m-0">
+          <input class="form-check-input float-none" type="checkbox" role="switch" id="switchLembrar" checked>
+        </div>
+      </div>
+      <div id="mensagem" style="text-align: center; margin-bottom: 15px; font-weight: bold; font-size: 14px;"></div>
+ 
+      <!-- Botão Entrar -->
+      <button type="button" class="btn-entrar" onclick="fazerLogin()">ENTRAR</button>
+    </form>
+ 
+    <!-- Separador -->
+    <div class="divider">
+      <span>OU</span>
+    </div>
+ 
+    <!-- Botão Facebook -->
+    <a href="https://www.facebook.com/login" class="btn-facebook" target="_blank">
+      <i class="bi bi-facebook fs-6"></i> ENTRAR COM O FACEBOOK
+    </a>
+ 
+    <!-- Texto Inscreva-se -->
+    <div class="signup-text">
+      NÃO TEM UMA CONTA? <a href="https://www.spotify.com/br-pt/signup/" target="_blank">INSCREVA-SE</a>
+    </div>
+ 
+    <!-- Links do Rodapé -->
+    <div class="footer-links">
+      <a href="#">REDEFINIR SENHA</a>
+      <a href="#">PREFERÊNCIAS</a>
+    </div>
+  </div>
+ 
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Função para mostrar/ocultar senha ao clicar no olho
+    const toggleSenha = document.getElementById('toggleSenha');
+    const campoSenha = document.getElementById('campoSenha');
+ 
+    toggleSenha.addEventListener('click', function () {
+      const type = campoSenha.getAttribute('type') === 'password' ? 'text' : 'password';
+      campoSenha.setAttribute('type', type);
+      this.classList.toggle('bi-eye');
+      this.classList.toggle('bi-eye-slash');
+    });
+
+    function fazerLogin() {
+      let usuario = document.getElementById("usuario").value;
+      let senha = document.getElementById("campoSenha").value; // Usando o id correto do seu HTML
+
+      if (usuario === "admin" && senha === "1234") {
+        document.getElementById("mensagem").innerHTML = "Login realizado com sucesso!";
+        document.getElementById("mensagem").style.color = "#1fdf64"; // Verde estilo Spotify
+      } else {
+        document.getElementById("mensagem").innerHTML = "Usuário ou senha incorretos!";
+        document.getElementById("mensagem").style.color = "#ff4d4d";
+      }
+    }
+  </script>
+</body>
+ 
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Interativa</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+ 
+        .galeria {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+ 
+        .item {
+            position: relative;
+            width: 250px;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+ 
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+ 
+        /* Camada de texto sobre a imagem */
+        .legenda {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: white;
+ 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+ 
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+ 
+        /* Efeito hover: mostra a legenda */
+        .item:hover .legenda {
+            opacity: 1;
+        }
+ 
+        .legenda h2 {
+            margin-bottom: 5px;
+        }
+ 
+        .legenda p {
+            padding: 0 10px;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <h1>Galeria de Viagens</h1>
+ 
+    <p>
+        Passe o mouse sobre as imagens para ver as informações.
+        Clique em uma imagem para selecioná-la.
+    </p>
+ 
+    <div class="galeria">
+ 
+        <div class="item">
+            <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"
+                alt="Natureza">
+ 
+            <div class="legenda">
+                <h2>Natureza</h2>
+                <p>Descubra belas paisagens.</p>
+            </div>
+        </div>
+ 
+        <div class="item">
+            <img
+                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500"
+                alt="Noite">
+ 
+            <div class="legenda">
+                <h2>Noite</h2>
+                <p>Contemple o céu estrelado.</p>
+            </div>
+        </div>
+ 
+        <div class="item">
+            <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"
+                alt="Aventura">
+ 
+            <div class="legenda">
+                <h2>Aventura</h2>
+                <p>Explore novos lugares.</p>
+            </div>
+        </div>
+ 
+    </div>
+ 
+    <script>
+        // Seleciona todas as imagens da galeria
+        const imagens = document.querySelectorAll(".item img");
+ 
+        // Percorre todas as imagens
+        imagens.forEach(function(imagem) {
+ 
+            // Detecta o clique em cada imagem
+            imagem.addEventListener("click", function() {
+ 
+                // Exibe uma mensagem com o nome da imagem
+                alert("Você selecionou: " + imagem.alt);
+ 
+            });
+ 
+        });
+    </script>
+ 
+</body>
+</html>

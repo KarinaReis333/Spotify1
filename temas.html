@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo Claro e Escuro</title>
+ 
+    <style>
+        /* Estilo padrão: modo claro */
+        body {
+            background-color: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            transition: 0.3s;
+        }
+ 
+        /* Estilo do botão */
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+ 
+        /* Estilo do modo escuro */
+        .escuro {
+            background-color: #222;
+            color: white;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <h1>Minha Página</h1>
+ 
+    <p>Exemplo de alternância entre modo claro e escuro.</p>
+ 
+    <button onclick="alterarTema()">
+        Alterar tema
+    </button>
+ 
+    <script>
+        function alterarTema() {
+            document.body.classList.toggle("escuro");
+        }
+    </script>
+ 
+</body>
+</html>

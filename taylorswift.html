@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taylor Swift - Perfil da Artista</title>
+  <!-- Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      /* Fundo com o degradê idêntico ao fundolog.jpg e fallback em CSS */
+      background: linear-gradient(180deg, #240046 0%, #3c096c 18%, #7b2cbf 42%, #c72c84 68%, #e85d75 88%, #f08080 100%) no-repeat fixed;
+      background-image: url('fundolog.jpg'), linear-gradient(180deg, #240046 0%, #7b2cbf 45%, #c72c84 75%, #f08080 100%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Botão Voltar Estilo Spotify */
+    .btn-voltar {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 100;
+      background-color: rgba(18, 18, 20, 0.75);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-voltar:hover {
+      background-color: rgba(0, 0, 0, 0.95);
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Header Imersivo da Artista */
+    .artist-hero {
+      position: relative;
+      height: 420px;
+      background: linear-gradient(180deg, rgba(20, 5, 35, 0.35) 0%, rgba(20, 5, 35, 0.9) 100%),
+                  url("imagens/Taylor1.jpg");
+      background-size: cover;
+      background-position: center 20%;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .artist-hero-content {
+      max-width: 900px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #4da6ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .artist-name {
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .listeners-count {
+      font-size: 1.1rem;
+      color: #f1f1f1;
+      font-weight: 500;
+    }
+
+    /* Container Central */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+
+    /* Barra de Ações (Play, Seguir) */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+
+    .btn-spotify-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #1ed760;
+      border: none;
+      color: #000;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-spotify-play:hover {
+      transform: scale(1.08);
+      background-color: #1fdf64;
+    }
+
+    .btn-follow {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .btn-follow:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+
+    /* Estilo Glassmorphism para os Cards */
+    .glass-card {
+      background: rgba(20, 5, 35, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 12px;
+    }
+
+    .section-title i {
+      color: #f72585;
+    }
+
+    /* Card Destaque Álbum */
+    .album-featured-flex {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .album-cover-featured {
+      width: 200px;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .album-featured-info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .album-featured-info .tag {
+      display: inline-block;
+      background-color: #f72585;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .album-featured-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .album-featured-info p {
+      color: #e2d9eb;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    /* Curiosidades Grid */
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .curiosidade-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .curiosidade-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .curiosidade-item strong {
+      display: block;
+      color: #ffd166;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .curiosidade-item p {
+      color: #e0d5ec;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Discografia Grid */
+    .discografia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .disco-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .disco-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .disco-item .disco-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b2cbf, #f72585);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden; /* <-- ADICIONE ESTA LINHA AQUI */
+}
+
+/* ADICIONE ESTE BLOCO LOGO ABAIXO DA CHAVE } */
+.disco-item .disco-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    .disco-item span {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffd166;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .artist-name {
+        font-size: 3rem;
+      }
+      .artist-hero {
+        padding: 30px 20px;
+        height: 340px;
+      }
+      .album-featured-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .album-cover-featured {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botão de Voltar para a Página Principal -->
+  <a href="index.html" class="btn-voltar">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+
+  <!-- Header Imersivo da Artista -->
+  <header class="artist-hero">
+    <div class="artist-hero-content">
+      <span class="verified-badge"><i class="fas fa-certificate"></i> Artista Verificada</span>
+      <h1 class="artist-name">Taylor Swift</h1>
+      <p class="listeners-count"><i class="fas fa-users"></i> 105.340.820 ouvintes mensais</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Ações estilo Spotify -->
+    <div class="action-bar">
+      <button class="btn-spotify-play" title="Tocar Músicas"><i class="fas fa-play"></i></button>
+      <button class="btn-follow">Seguir</button>
+    </div>
+
+    <!-- 1. Álbum Selecionado / Lover -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-compact-disc"></i> Álbum Selecionado: Lover
+      </div>
+      <div class="album-featured-flex">
+        <!-- Foto da capa do Lover: vinculada à imagem local do seu projeto -->
+        <img src="imagens/TaylorLover2019.png" 
+             onerror="this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=400&auto=format&fit=crop'" 
+             alt="Capa Taylor Swift - Lover" 
+             class="album-cover-featured">
+        <div class="album-featured-info">
+          <span class="tag">Era Pastel & Romantismo</span>
+          <h3>Lover</h3>
+          <p>
+            Lançado em 2019, <strong>Lover</strong> é o sétimo álbum de estúdio de Taylor Swift e representa uma celebração luminosa do amor em todas as suas formas: romântico, familiar, amizade e autoaceitação. Marcado por tons pastéis, glitter e melodias cativantes como <em>"Cruel Summer"</em> e a faixa-título <em>"Lover"</em>, o projeto simbolizou um renascimento estético e criativo com letras vulneráveis e produções brilhantes de electropop e indie-pop.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Informações Importantes e Biografia -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-star"></i> Sobre a Artista
+      </div>
+      <p style="line-height: 1.8; color: #f0e6f7; font-size: 1rem; margin-bottom: 20px;">
+        Nascida em West Reading, Pensilvânia, <strong>Taylor Alison Swift</strong> é uma das compositoras e cantoras mais influentes e celebradas da história da música contemporânea. Iniciou sua trajetória no country aos 14 anos, fez uma transição histórica e triunfal para o pop global, transitou pelo folk alternativo e se transformou em uma força cultural sem precedentes, liderando turnês que redefiniram a economia do entretenimento.
+      </p>
+
+      <!-- Curiosidades -->
+      <h4 style="color: #ffd166; font-size: 1.2rem; margin-top: 15px; margin-bottom: 8px;">
+        <i class="fas fa-lightbulb"></i> Curiosidades que você precisa saber:
+      </h4>
+      <div class="curiosidades-grid">
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-trophy"></i> 4x Álbum do Ano no Grammy</strong>
+          <p>É a única artista na história da música a vencer o prestigiado prêmio de <em>Álbum do Ano</em> 4 vezes no Grammy Awards (por Fearless, 1989, Folklore e Midnights).</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-feather-alt"></i> Composição Autoral Total</strong>
+          <p>Compôs o álbum <em>Speak Now</em> completamente sozinha aos 20 anos, para provar sua autonomia como letrista perante a crítica especializada.</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-compact-disc"></i> O Projeto "Taylor's Version"</strong>
+          <p>Liderou um movimento histórico na indústria musical ao regravar seus primeiros seis álbuns para recuperar a posse de suas masters originais.</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-globe-americas"></i> The Eras Tour</strong>
+          <p>A turnê retrospectiva de suas "eras" musicais tornou-se a primeira da história a ultrapassar 1 bilhão de dólares em bilheteria global.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Discografia Completa Cronológica -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-list-ol"></i> Discografia de Estúdio (Álbuns e Anos de Lançamento)
+      </div>
+      <p style="color: #e5d8f3; margin-bottom: 24px; font-size: 0.95rem;">
+        Cronologia de todos os álbuns de estúdio lançados pela artista:
+      </p>
+
+       <div class="discografia-grid">
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/TaylorMidnights2022.png" alt="Capa Midnights2022">
+          </div>
+          <h4>Midnights</h4>
+          <span>2022</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/TaylorFolklore2020.jpg" alt="Capa Folklore">
+          </div>
+          <h4>Folklore</h4>
+          <span>2020</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/TaylorLover2019.png" alt="Lover">
+          </div>
+          <h4>Lover/h4>
+          <span>2019</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/TaylorReputation2017.jpg" alt="Reputation">
+          </div>
+          <h4>Reputation</h4>
+          <span>2017</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

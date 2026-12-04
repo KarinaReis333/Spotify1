@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruno Mars - Perfil do Artista</title>
+  <!-- Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      /* Fundo com degradê idêntico ao fundolog.jpg e fallback em CSS puro */
+      background: linear-gradient(180deg, #240046 0%, #3c096c 18%, #7b2cbf 42%, #c72c84 68%, #e85d75 88%, #f08080 100%) no-repeat fixed;
+      background-image: url('fundolog.jpg'), linear-gradient(180deg, #240046 0%, #7b2cbf 45%, #c72c84 75%, #f08080 100%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Botão Voltar Estilo Spotify */
+    .btn-voltar {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 100;
+      background-color: rgba(18, 18, 20, 0.75);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-voltar:hover {
+      background-color: rgba(0, 0, 0, 0.95);
+      transform: scale(1.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Header Imersivo do Artista */
+    .artist-hero {
+      position: relative;
+      height: 420px;
+      background: linear-gradient(180deg, rgba(20, 5, 35, 0.35) 0%, rgba(20, 5, 35, 0.9) 100%),
+                  url("imagens/Bruno1.jpg");
+      background-size: cover;
+      background-position: center 30%;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .artist-hero-content {
+      max-width: 900px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #4da6ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .artist-name {
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .listeners-count {
+      font-size: 1.1rem;
+      color: #f1f1f1;
+      font-weight: 500;
+    }
+
+    /* Container Central */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+
+    /* Barra de Ações (Play, Seguir) */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+
+    .btn-spotify-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #1ed760;
+      border: none;
+      color: #000;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-spotify-play:hover {
+      transform: scale(1.08);
+      background-color: #1fdf64;
+    }
+
+    .btn-follow {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .btn-follow:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+
+    /* Estilo Glassmorphism */
+    .glass-card {
+      background: rgba(20, 5, 35, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 12px;
+    }
+
+    .section-title i {
+      color: #f72585;
+    }
+
+    /* Card Destaque Álbum */
+    .album-featured-flex {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .album-cover-featured {
+      width: 200px;
+      height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .album-featured-info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .album-featured-info .tag {
+      display: inline-block;
+      background-color: #f72585;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .album-featured-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .album-featured-info p {
+      color: #e2d9eb;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    /* Curiosidades Grid */
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .curiosidade-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .curiosidade-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .curiosidade-item strong {
+      display: block;
+      color: #ffd166;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .curiosidade-item p {
+      color: #e0d5ec;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Discografia Grid */
+    .discografia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .disco-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .disco-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .disco-item .disco-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b2cbf, #f72585);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden; /* <-- ADICIONE ESTA LINHA AQUI */
+}
+
+/* ADICIONE ESTE BLOCO LOGO ABAIXO DA CHAVE } */
+.disco-item .disco-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+    .disco-item span {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffd166;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .artist-name {
+        font-size: 3rem;
+      }
+      .artist-hero {
+        padding: 30px 20px;
+        height: 340px;
+      }
+      .album-featured-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .album-cover-featured {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botão de Voltar para a Página Principal -->
+  <a href="index.html" class="btn-voltar">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+
+  <!-- Header Imersivo do Artista -->
+  <header class="artist-hero">
+    <div class="artist-hero-content">
+      <span class="verified-badge"><i class="fas fa-certificate"></i> Artista Verificado</span>
+      <h1 class="artist-name">Bruno Mars</h1>
+      <p class="listeners-count"><i class="fas fa-users"></i> 118.420.590 ouvintes mensais</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Ações estilo Spotify -->
+    <div class="action-bar">
+      <button class="btn-spotify-play" title="Tocar Músicas"><i class="fas fa-play"></i></button>
+      <button class="btn-follow">Seguir</button>
+    </div>
+
+    <!-- 1. Álbum Selecionado / The Romantic -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-compact-disc"></i> Álbum Selecionado: The Romantic
+      </div>
+      <div class="album-featured-flex">
+        <!-- Foto da capa: você pode substituir por imagens/imgbruno.jpg se preferir usar o arquivo local -->
+        <img src="imagens/imgbruno.jpg" 
+             onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400&auto=format&fit=crop'" 
+             alt="Capa Bruno Mars - The Romantic" 
+             class="album-cover-featured">
+        <div class="album-featured-info">
+          <span class="tag">Nova Era Romântica</span>
+          <h3>The Romantic</h3>
+          <p>
+            O projeto <strong>The Romantic</strong> consolida o retorno triunfal de Bruno Mars à sua essência mais pura e apaixonante. Com arranjos acústicos primorosos, harmonias vocais que resgatam o clássico soul dos anos 60 e 70 e baladas contemporâneas irresistíveis, o álbum mergulha profundamente na temática do amor, entrega e poesia musical que consagraram Bruno como o maior crooner moderno do pop mundial.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Informações Importantes e Biografia -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-star"></i> Sobre o Artista
+      </div>
+      <p style="line-height: 1.8; color: #f0e6f7; font-size: 1rem; margin-bottom: 20px;">
+        Nascido em Honolulu, no Havaí, como <strong>Peter Gene Hernandez</strong>, Bruno Mars é cantor, compositor, multi-instrumentista, produtor e dançarino. Considerado um dos artistas mais completos da história recente da música, ele transita com maestria impressionante pelo pop, R&B, funk, soul, reggae e rock clássico, acumulando dezenas de recordes na Billboard Hot 100 e apresentações memoráveis em estádios pelo mundo inteiro (com um carinho lendário pelo público brasileiro, onde foi carinhosamente apelidado de "Bruninho").
+      </p>
+
+      <!-- Curiosidades -->
+      <h4 style="color: #ffd166; font-size: 1.2rem; margin-top: 15px; margin-bottom: 8px;">
+        <i class="fas fa-lightbulb"></i> Curiosidades que você precisa saber:
+      </h4>
+      <div class="curiosidades-grid">
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-child"></i> Menino Prodígio (Elvis)</strong>
+          <p>Aos 4 anos de idade, já se apresentava nos palcos do Havaí como o mais jovem imitador oficial de Elvis Presley, participando inclusive do filme <em>Honeymoon in Vegas</em> (1992).</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-pen-fancy"></i> Compositor de Hits Alheios</strong>
+          <p>Antes de estourar como cantor solo, escreveu megasucessos mundiais para outros artistas, incluindo <em>"Fuck You"</em> (CeeLo Green) e <em>"Right Round"</em> (Flo Rida).</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-trophy"></i> Chuva de Grammys</strong>
+          <p>Vencedor de mais de 15 prêmios Grammy Awards, incluindo o cobiçado "Álbum do Ano" e "Gravação do Ano" tanto em carreira solo quanto no aclamado duo <strong>Silk Sonic</strong> com Anderson .Paak.</p>
+        </div>
+
+        <div class="curiosidade-item">
+          <strong><i class="fas fa-gem"></i> Recorde de Diamante</strong>
+          <p>É um dos raríssimos artistas na história da indústria fonográfica mundial a possuir múltiplas músicas com certificação de Diamante (mais de 10 milhões de cópias vendidas por faixa).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Discografia Completa Cronológica -->
+    <section class="glass-card">
+      <div class="section-title">
+        <i class="fas fa-list-ol"></i> Discografia de Estúdio (Álbuns e Anos de Lançamento)
+      </div>
+      <p style="color: #e5d8f3; margin-bottom: 24px; font-size: 0.95rem;">
+        Linha do tempo dos álbuns lançados pelo cantor ao longo de sua trajetória:
+      </p>
+
+      <div class="discografia-grid">
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/BrunoAnEveningwithSilkSonic2021.jpg" alt="Capa An Evening with Silk Sonic">
+          </div>
+          <h4>An Evening with Silk Sonic</h4>
+          <span>2021</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/Bruno24kMagic2016.jpg" alt="Capa 24K Magic">
+          </div>
+          <h4>24K Magic</h4>
+          <span>2016</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/BrunoUnorthodoxJukebox2012.jpg" alt="Capa Unorthodox Jukebox">
+          </div>
+          <h4>Unorthodox Jukebox</h4>
+          <span>2012</span>
+        </div>
+
+        <div class="disco-item">
+          <div class="disco-icon">
+            <img src="imagens/BrunoDooWopsHooligans2010.jpg" alt="Capa Doo-Wops & Hooligans">
+          </div>
+          <h4>Doo-Wops & Hooligans</h4>
+          <span>2010</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
